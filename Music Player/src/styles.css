@@ -40,14 +40,14 @@ body {
   overflow-x: hidden;
 }
 
-#BackGroundTexture{
+#BackGroundTexture {
   width: 100%;
   height: 100%;
   background-image: url(Assets/Hexagon.png);
-  background-repeat:repeat;
+  background-repeat: repeat;
   position: absolute;
   background-size: 3%;
-  image-rendering:optimizeQuality;
+  image-rendering: optimizeQuality;
   filter: opacity(4%) invert();
 }
 
@@ -64,6 +64,97 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+}
+
+#TopButtons {
+  margin-right: 1.5%;
+  right: 0%;
+  padding-left: 1%;
+  padding-right: 1%;
+  width: 25%;
+  height: 80%;
+  border-radius: 2vmax;
+  background-color: var(--MainColor);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 1);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1vw;
+  transition: box-shadow .4s ease-in-out;
+}
+
+#WindowButtons{
+  width: 50%;
+  height: 100%;
+  position: relative;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap:15%;
+  /* border-left: 2px solid rgba(255, 255, 255, .4); */
+}
+
+#SettingsButtons{
+  width: 50%;
+  height: 100%;
+  position: relative;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap:10%;
+}
+
+#TopButtons button {
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+  outline: none;
+  border: none;
+  aspect-ratio: 1/1;
+  height: 70%;
+  filter: invert() opacity(30%);
+  transition: filter 0.3s ease-in-out;
+}
+
+#TopButtons button:hover {
+  cursor: pointer;
+  filter: invert() opacity(80%);
+}
+
+#ExitButton {
+  background-image: url(Assets/Close.svg);
+}
+
+#FullscreenButton {
+  background-image: url(Assets/Fullscreen.svg);
+}
+
+#MinimizeButton {
+  background-image: url(Assets/Minimize.svg);
+}
+
+#SettingsButton {
+  transition: transform 100s cubic-bezier(.2,.0,1,1) !important;
+  background-image: url(Assets/Settings.svg);
+}
+
+#ProfileButton {
+  background-image: url(Assets/Kaoru.jpg);
+  filter: none !important;
+  border-radius: 50% !important;
+  height: 85% !important;
+} 
+
+#SettingsButton:hover{
+  transform: rotate(50000deg) !important;
+}
+
+#TopButtons:hover {
+  box-shadow: 0 0 25px rgba(0, 0, 0, 1);
 }
 
 #SearchBar {
@@ -115,6 +206,10 @@ body {
   /* background-color: white; */
 }
 
+#SearchBar:hover #SearchBarTextArea::placeholder {
+  text-shadow: 0 0 5px rgba(255, 255, 255, .4), 0 0 5px rgba(255, 255, 255, .8);
+}
+
 #SearchBarTextArea {
   font-size: clamp(20px, 4vmax, 25px);
   text-align: center;
@@ -135,6 +230,7 @@ body {
 #SearchBarTextArea::placeholder {
   color: rgba(255, 255, 255, .5);
   user-select: none;
+  transition: text-shadow .3s ease-in-out;
 }
 
 #SearchBarTextArea:focus {
@@ -266,12 +362,65 @@ body {
   transform: rotate(360deg);
 }
 
-#ControlButtons {
+#MusicControlButtons {
   /* background-color: white; */
   padding-left: 2%;
   padding-right: 2%;
 
   left: 0;
+  width: 30%;
+  height: 100%;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5%;
+}
+
+#MusicControlButtons button {
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+  outline: none;
+  border: none;
+  aspect-ratio: 1/1;
+  height: 60%;
+  filter: invert() opacity(30%);
+  transition: filter 0.3s ease-in-out;
+}
+
+#MusicControlButtons button:hover {
+  cursor: pointer;
+  filter: invert() opacity(80%);
+}
+
+#ShuffleButton {
+  background-image: url(Assets/Shuffle2.svg);
+}
+
+#RepeatButton {
+  background-image: url(Assets/Repeat.svg);
+}
+
+#PreviousButton {
+  background-image: url(Assets/Previous.svg);
+}
+
+#PauseButton {
+  background-image: url(Assets/Pause.svg);
+}
+
+#SkipButton {
+  background-image: url(Assets/Skip.svg);
+}
+
+#ControlButtons {
+  /* background-color: white; */
+  padding-left: 2%;
+  padding-right: 2%;
+
+  right: 0%;
   width: 30%;
   height: 100%;
   position: absolute;
@@ -290,7 +439,7 @@ body {
   border: none;
   aspect-ratio: 1/1;
   height: 60%;
-  filter: invert() opacity(50%);
+  filter: invert() opacity(30%);
   transition: filter 0.3s ease-in-out;
 }
 
@@ -299,16 +448,12 @@ body {
   filter: invert() opacity(80%);
 }
 
-#PreviousButton {
-  background-image: url(Assets/Previous.svg);
+#LyricsButton {
+  background-image: url(Assets/MicrophoneIcon.svg);
 }
 
-#PauseButton {
-  background-image: url(Assets/Pause.svg);
-}
-
-#SkipButton {
-  background-image: url(Assets/Skip.svg);
+#InfoButton {
+  background-image: url(Assets/MoreIcon.svg);
 }
 
 #PlayLists {
@@ -337,7 +482,7 @@ body {
 }
 
 
-#MainButtons {
+#PlayListMainButtons {
   /* background-color: white; */
   width: 100%;
   height: 7%;
@@ -466,4 +611,107 @@ body {
 #PlayListTemplate button:hover {
   cursor: pointer;
   background-color: rgba(0, 0, 0, .2);
+}
+
+#MainPage {
+  padding: 2%;
+  right: 2.5%;
+  top: 8%;
+  width: 70%;
+  height: 80%;
+  /* border: 2px solid var(--MainColor); */
+  border-radius: 2vmax;
+  /* background-color: var(--MainColor); */
+  background-color: color-mix(in srgb, var(--MainColor) 100%, transparent 20%);
+  box-shadow: 0 0 30px var(--MainColor);
+  /* background: radial-gradient(transparent, var(--MainColor)); */
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5%;
+}
+
+.Title {
+  position: absolute;
+}
+
+.Lists {
+  padding: 1%;
+  padding-left: 2%;
+  padding-right: 2%;
+  /* padding-bottom: 2%; */
+  width: 100%;
+  height: 30%;
+  border-radius: .5vmax;
+  /* border-top: 2px solid rgba(255, 255, 255, .2); */
+  /* border-bottom: 2px solid rgba(255, 255, 255, .2); */
+  box-shadow: 0 0 15px rgba(0, 0, 0, .4);
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: left;
+  gap: 3%;
+  overflow: hidden;
+}
+
+#MostPlayedPlaylistsTitle {
+  top: 0;
+  left: 0;
+  margin-top: 1%;
+  margin-left: 1%;
+  color: rgba(255, 255, 255, .5);
+  font-size: clamp(10px, 1.5vmax, 45px);
+}
+
+#MostPlayedPlayListTemplate {
+  aspect-ratio: 1/1;
+  height: 80%;
+  border-radius: 10%;
+  box-shadow: 0 0 10px black;
+  background-color: white;
+  background-image: url(Assets/VoicesOfTheChord.jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#MostPlayedArtistsTitle {
+  top: 0;
+  left: 0;
+  margin-top: 1%;
+  margin-left: 1%;
+  color: rgba(255, 255, 255, .5);
+  font-size: clamp(10px, 1.5vmax, 45px);
+}
+
+#MostPlayedArtistsTemplate {
+  aspect-ratio: 1/1;
+  height: 80%;
+  border-radius: 10%;
+  box-shadow: 0 0 10px black;
+  background-color: white;
+  background-image: url(Assets/VoicesOfTheChord.jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#RecommendedArtistsTitle {
+  top: 0;
+  left: 0;
+  margin-top: 1%;
+  margin-left: 1%;
+  color: rgba(255, 255, 255, .5);
+  font-size: clamp(10px, 1.5vmax, 45px);
+}
+
+#RecommendedArtistsTemplate {
+  aspect-ratio: 1/1;
+  height: 80%;
+  border-radius: 10%;
+  box-shadow: 0 0 10px black;
+  background-color: white;
+  background-image: url(Assets/VoicesOfTheChord.jpg);
+  background-repeat: no-repeat;
+  background-size: contain;
 }

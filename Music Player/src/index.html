@@ -20,10 +20,22 @@
       <textarea id="SearchBarTextArea" placeholder="search..."></textarea>
       <button id="SearchBarButton"></button>
     </div>
+    
+    <div id="TopButtons">
+      <div id="SettingsButtons">
+        <button id="ProfileButton"></button>
+        <button id="SettingsButton"></button>
+      </div>
+      <div id="WindowButtons">
+        <button id="MinimizeButton"></button>
+        <button id="FullscreenButton"></button>
+        <button id="ExitButton"></button>
+      </div>
+    </div>
   </div>
 
   <div id="PlayLists">
-    <div id="MainButtons">
+    <div id="PlayListMainButtons">
       <div id="HomeButtonDiv">
         <img src="Assets/Home.svg">
         <h1>Home</h1>
@@ -41,6 +53,21 @@
     </div>
   </div>
 
+  <div id="MainPage">
+    <div id="MostPlayedPlaylists" class="Lists">
+      <h1 id="MostPlayedPlaylistsTitle" class="Title">Most Played Playlists</h1>
+      <div id="MostPlayedPlayListTemplate"></div>
+    </div>
+    <div id="MostPlayedArtists" class="Lists">
+      <h1 id="MostPlayedArtistsTitle" class="Title">Most Played Artists</h1>
+      <div id="MostPlayedArtistsTemplate"></div>
+    </div>
+    <div id="RecommendedArtists" class="Lists">
+      <h1 id="RecommendedArtistsTitle" class="Title">Recommended Artists</h1>
+      <div id="RecommendedArtistsTemplate" class="Cover"></div>
+    </div>
+  </div>
+
   <div id="BottomBar">
     <div id="SongCompeletion"></div>
     <div id="CurrentSongDiv">
@@ -49,10 +76,18 @@
       <h1 id="CurrentSongArtist">Hiroyuki Sawano</h1>
       <h1 id="CurrentSongTime">01:52/03:03</h1>
     </div>
-    <div id="ControlButtons">
+    <div id="MusicControlButtons">
+      <button id="ShuffleButton"></button>
+      <button id="RepeatButton"></button>
       <button id="PreviousButton"></button>
       <button id="PauseButton"></button>
       <button id="SkipButton"></button>
+
+    </div>
+
+    <div id="ControlButtons">
+      <button id="LyricsButton"></button>
+      <button id="InfoButton"></button>
     </div>
   </div>
 
