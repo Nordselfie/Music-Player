@@ -10,12 +10,8 @@
 </head>
 
 <body>
+  <img id="BackGroundTexture">
   <div id="TopBar">
-    <div id="CurrentSongDivTop">
-      <img src="Assets/VoicesOfTheChord.jpg" id="CurrentSongImageTop"></img>
-      <h1 id="CurrentSongNameTop">Voices of the chord</h1>
-      <h1 id="CurrentSongTimeTop">00:32/03:03</h1>
-    </div>
     <div id="SearchBar">
       <!-- <h1 id="SearchBarText">search...</h1> -->
       <img src="Assets/SearchIcon.svg" id="SearchBarIcon1"></img>
@@ -35,9 +31,9 @@
       </div>
 
     </div>
-    
+
     <div id="Divider"></div>
-    
+
     <div id="PlayListTemplate">
       <img src="Assets/Kaoru.jpg" id="PlayListImage"></img>
       <h1 id="PlayListName"">Favorite</h1>
@@ -45,11 +41,21 @@
     </div>
   </div>
 
-  <!-- <div id="CurrentSongDiv">
-    <img src="Assets/VoicesOfTheChord.jpg" id="CurrentSongImage"></img>
-    <h1 id="CurrentSongName">Voices of the chord</h1>
-    <h1 id="CurrentSongTime">00:32/03:03</h1>
-  </div> -->
+  <div id="BottomBar">
+    <div id="SongCompeletion"></div>
+    <div id="CurrentSongDiv">
+      <img src="Assets/VoicesOfTheChord.jpg" id="CurrentSongImage"></img>
+      <h1 id="CurrentSongName">Voices of the chord</h1>
+      <h1 id="CurrentSongArtist">Hiroyuki Sawano</h1>
+      <h1 id="CurrentSongTime">01:52/03:03</h1>
+    </div>
+    <div id="ControlButtons">
+      <button id="PreviousButton"></button>
+      <button id="PauseButton"></button>
+      <button id="SkipButton"></button>
+    </div>
+  </div>
+
 </body>
 
 </html>
