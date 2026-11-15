@@ -21,7 +21,9 @@
 }
 
 @keyframes track-scroll {
-  to { --scroll-progress: 100; }
+  to {
+    --scroll-progress: 100;
+  }
 }
 
 * {
@@ -35,7 +37,6 @@
 html {
   min-height: 100vh;
   min-width: 100vw;
-  /* background-color: var(--CoffeBrown); */
   scroll-behavior: smooth;
   scrollbar-width: none;
   overflow-x: hidden;
@@ -44,32 +45,61 @@ html {
 body {
   min-height: 150vh;
   display: flex;
-  background: linear-gradient(to right, black, var(--MainColor), var(--MainColor), black);
+  background-color: var(--MainColor);
+  /* background: linear-gradient(to right, rgba(0,0,0,.8), var(--MainColor), rgba(0,0,0,.8)); */
 }
 
-#ScrollBar{
+#ScrollBar {
   z-index: 2;
-  background-color: var(--MainColor);
-  border-radius: 1vmax;
-  /* background: linear-gradient(transparent, white, transparent); */
-  height:  80%;
-  width: 10px;
+  height: 80%;
+  width: 20px;
   top: 10%;
   right: 1%;
   position: fixed;
   display: flex;
+  outline: none;
+  border: none;
+  /* background-color: white; */
 }
 
-#ScrollPosDiv{
+#ScrollBar:hover{
+  cursor: pointer;
+}
+
+#ScrollBar:hover #ScrollBarBackground{
+  opacity: 50%;
+}
+
+#ScrollBarBackground{
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-image: url(Assets/Star.svg);
+  background-repeat: space;
+  background-size: contain;
+  background-position-x: center;
+  background-position-y: top;
+  outline: none;
+  border: none;
+  opacity: 25%;
+  filter: invert();
+  transition: opacity 0.3s ease-in-out;
+}
+
+#ScrollPosImg {
   z-index: 3;
   aspect-ratio: 1/1;
   width: 100%;
-  top: calc(var(--scroll-progress) * 1%);
-  transform: scale(1.5);
-  background-color: white;
-  /* background: radial-gradient(red, transparent); */
+  height: auto;
+  top: clamp(0%, calc(var(--scroll-progress) * 1%) , 98%);
+  background-size: contain;
   position: absolute;
-  border-radius: 50%;
+  opacity: 75%;
+  filter: invert();
+  outline: none;
+  border: none;
 }
 
 #BackGroundImage {
@@ -78,12 +108,12 @@ body {
   width: 100%;
   background-image: url(Assets/Hexagon.png);
   background-repeat: repeat;
-  background-size: 2.5%;
+  background-size: 40px;
   background-position: center;
   border: none;
   outline: none;
   position: absolute;
-  opacity: 20%;
+  opacity: 30%;
   /* image-rendering: pixelated; */
   /* filter: invert(); */
 }
@@ -102,12 +132,12 @@ img {
   background-position: center;
 }
 
-button{
+button {
   opacity: 50%;
   transition: opacity 0.15s ease-in-out !important;
 }
 
-button:hover{
+button:hover {
   cursor: pointer !important;
   opacity: 80%;
 }
@@ -150,7 +180,7 @@ button:hover{
   z-index: 1;
   top: 0;
   width: 100%;
-  height: 6vh;
+  height: 7vh;
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -179,7 +209,7 @@ button:hover{
   transition: opacity 0.15s ease-in-out, transform 0.3s ease-in-out;
 }
 
-#ToggleSidePanelButton:hover{
+#ToggleSidePanelButton:hover {
   opacity: 80%;
 }
 
@@ -255,10 +285,11 @@ button:hover{
   justify-content: flex-end;
 }
 
-#SettingsButton{
-  transition: transform 100s cubic-bezier(.2,.0,1,1)!important;
+#SettingsButton {
+  transition: transform 100s cubic-bezier(.2, .0, 1, 1) !important;
 }
-#SettingsButton:hover{
+
+#SettingsButton:hover {
   transform: rotate(50000deg) !important;
 }
 
@@ -280,9 +311,9 @@ button:hover{
   position: sticky;
   bottom: 0;
   width: 100%;
-  height: 6vh;
+  height: 7vh;
   display: flex;
-  justify-content:space-between;
+  justify-content: space-evenly;
   align-items: center;
   gap: 2%;
   /* box-shadow: 0 2px 10px black; */
@@ -292,7 +323,7 @@ button:hover{
 #BottomBar div {
   height: 70%;
   gap: 2%;
-    /* background-color: white; */
+  /* background-color: white; */
 }
 
 #SongCompeletion {
@@ -316,7 +347,7 @@ button:hover{
   border: none;
 }
 
-#CurrentSongDiv{
+#CurrentSongDiv {
   width: 40%;
   padding-top: .2%;
   padding-bottom: .2%;
@@ -333,15 +364,15 @@ button:hover{
   transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
 }
 
-#CurrentSongName{
+#CurrentSongName {
   color: white;
   position: absolute;
   top: 12%;
   left: calc(12.5% + 2vmax);
-  font-size: clamp(1px, 1.2vmax, 20px);
+  font-size: clamp(1px, 1.2vmax, 18px);
 }
 
-#CurrentSongArtist{
+#CurrentSongArtist {
   color: white;
   position: absolute;
   bottom: 12%;
@@ -349,13 +380,13 @@ button:hover{
   font-size: clamp(1px, .6vmax, 10px);
 }
 
-#CurrentSongTime{
+#CurrentSongTime {
   color: white;
   position: absolute;
   right: 5%;
-  font-size: clamp(1px, .8vmax, 20px);
+  font-size: clamp(1px, .8vmax, 18px);
 }
 
-#CurrentSongDiv:hover #CurrentSongImage{
+#CurrentSongDiv:hover #CurrentSongImage {
   transform: rotate(360deg);
 }
