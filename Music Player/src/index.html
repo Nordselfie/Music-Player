@@ -3,94 +3,73 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="stylesheet" href="styles.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MusicPlayer 0.1v</title>
   <script type="module" src="/main.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- <link rel="stylesheet" href="styles.css" media="(min-aspect-ratio: 1/1)"> -->
+  <!-- <link rel="stylesheet" href="stylesMobile.css" media="(max-aspect-ratio: 1/1)"> -->
 </head>
 
 <body>
-  <img id="BackGroundTexture">
-  <div id="TopBar">
-    <div id="SearchBar">
-      <!-- <h1 id="SearchBarText">search...</h1> -->
-      <img src="Assets/SearchIcon.svg" id="SearchBarIcon1"></img>
-      <!-- <img src="Assets/Search2.svg" id="SearchBarIcon2"></img> -->
+  <div id="ScrollBar">
+    <div id="ScrollPosDiv" class="ScrollPosDiv">
 
-      <textarea id="SearchBarTextArea" placeholder="search..."></textarea>
-      <button id="SearchBarButton"></button>
     </div>
-    
-    <div id="TopButtons">
-      <div id="SettingsButtons">
-        <button id="ProfileButton"></button>
-        <button id="SettingsButton"></button>
+  </div>
+  <div id="BackGroundImage"></div>
+  <div id="PageHolder">
+    <div id="SidePanel">
+
+    </div>
+
+    <div id="MainPage">
+      <div id="TopBar">
+        <button id="ToggleSidePanelButton" style="background-image: url(Assets/RightArrow4.svg);"></button>
+        <div id="SearchBar">
+          <img id="SearchIconImage" src="Assets/SearchIcon.svg">
+          <textarea id="SearchTextArea" placeholder="Type here to search"></textarea>
+        </div>
+        <div id="EmptyDiv"></div>
+        <div id="TopButtons">
+          <div id="SettingsButtons">
+            <button id="ProfileButton" style="background-image: url(Assets/Kaoru.jpg);"></button>
+            <button id="SettingsButton" style="background-image: url(Assets/Settings.svg);"></button>
+          </div>
+          <div id="WindowControlButtons">
+            <button id="MinimizeButton" style="background-image: url(Assets/Minimize.svg);"></button>
+            <button id="FullscreenButton" style="background-image: url(Assets/Fullscreen.svg);"></button>
+            <button id="ExitButton" style="background-image: url(Assets/Close.svg);"></button>
+          </div>
+        </div>
       </div>
-      <div id="WindowButtons">
-        <button id="MinimizeButton"></button>
-        <button id="FullscreenButton"></button>
-        <button id="ExitButton"></button>
+      <div id="Content">
+
+      </div>
+      <div id="BottomBar">
+        <div id="SongCompeletion"></div>
+        <div id="MusicControlButtons">
+          <button id="ShuffleButton" style="background-image: url(Assets/Shuffle2.svg);"></button>
+          <button id="RepeatButton" style="background-image: url(Assets/Repeat.svg);"></button>
+          <button id="PreviousButton" style="background-image: url(Assets/Previous.svg);"></button>
+          <button id="PauseButton" style="background-image: url(Assets/Pause.svg);"></button>
+          <button id="SkipButton" style="background-image: url(Assets/Skip.svg);"></button>
+        </div>
+        <div id="CurrentSongDiv">
+          <img src="Assets/VoicesOfTheChord.jpg" id="CurrentSongImage"></img>
+          <h1 id="CurrentSongName">Voices of the chord</h1>
+          <h1 id="CurrentSongArtist">Hiroyuki Sawano</h1>
+          <h1 id="CurrentSongTime">01:52/03:03</h1>
+        </div>
+        <div id="ControlButtons">
+          <button id="LyricsButton" style="background-image: url(Assets/MicrophoneIcon.svg);"></button>
+          <button id="InfoButton" style="background-image: url(Assets/MoreIcon.svg);"></button>
+        </div>
       </div>
     </div>
+
   </div>
-
-  <div id="PlayLists">
-    <div id="PlayListMainButtons">
-      <div id="HomeButtonDiv">
-        <img src="Assets/Home.svg">
-        <h1>Home</h1>
-        <button id="HomeButton"></button>
-      </div>
-
-    </div>
-
-    <div id="Divider"></div>
-
-    <div id="PlayListTemplate">
-      <img src="Assets/Kaoru.jpg" id="PlayListImage"></img>
-      <h1 id="PlayListName"">Favorite</h1>
-      <button id=" PlayListButton"></button>
-    </div>
-  </div>
-
-  <div id="MainPage">
-    <div id="MostPlayedPlaylists" class="Lists">
-      <h1 id="MostPlayedPlaylistsTitle" class="Title">Most Played Playlists</h1>
-      <div id="MostPlayedPlayListTemplate" class="Cover"></div>
-    </div>
-    <div id="MostPlayedArtists" class="Lists">
-      <h1 id="MostPlayedArtistsTitle" class="Title">Most Played Artists</h1>
-      <div id="MostPlayedArtistsTemplate" class="Cover"></div>
-    </div>
-    <div id="RecommendedArtists" class="Lists">
-      <h1 id="RecommendedArtistsTitle" class="Title">Recommended Artists</h1>
-      <div id="RecommendedArtistsTemplate" class="Cover"></div>
-    </div>
-  </div>
-
-  <div id="BottomBar">
-    <div id="SongCompeletion"></div>
-    <div id="CurrentSongDiv">
-      <img src="Assets/VoicesOfTheChord.jpg" id="CurrentSongImage"></img>
-      <h1 id="CurrentSongName">Voices of the chord</h1>
-      <h1 id="CurrentSongArtist">Hiroyuki Sawano</h1>
-      <h1 id="CurrentSongTime">01:52/03:03</h1>
-    </div>
-    <div id="MusicControlButtons">
-      <button id="ShuffleButton"></button>
-      <button id="RepeatButton"></button>
-      <button id="PreviousButton"></button>
-      <button id="PauseButton"></button>
-      <button id="SkipButton"></button>
-
-    </div>
-
-    <div id="ControlButtons">
-      <button id="LyricsButton"></button>
-      <button id="InfoButton"></button>
-    </div>
-  </div>
-
 </body>
 
 </html>
