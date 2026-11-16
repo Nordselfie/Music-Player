@@ -14,7 +14,7 @@
   --BurntRose: rgba(130, 48, 56, 1);
 
   --MainColor: var(--CoffeBrown);
-  --SecondColor: var(--BurntRose);
+  --SecondColor: var(--SoftBlossom);
 
   animation: track-scroll linear;
   animation-timeline: scroll(root);
@@ -59,6 +59,8 @@ body {
   display: flex;
   outline: none;
   border: none;
+  border-radius: 5%;
+  /* box-shadow: 0 0 5px black; */
   /* background-color: white; */
 }
 
@@ -78,14 +80,15 @@ body {
   position: absolute;
   background-image: url(Assets/Star.svg);
   background-repeat: space;
-  background-size: contain;
+  background-size: 16px 24px;
   background-position-x: center;
   background-position-y: top;
   outline: none;
   border: none;
-  opacity: 25%;
-  filter: invert();
+  opacity: 50%;
+  /* filter: invert(); */
   transition: opacity 0.3s ease-in-out;
+  /* visibility: collapse; */
 }
 
 #ScrollPosImg {
@@ -152,18 +155,6 @@ button:hover {
   justify-content: flex-start;
 }
 
-#SidePanel {
-  height: 100%;
-  width: 20%;
-  border-right: 2px solid rgba(255, 255, 255, .35);
-  /* background-color: var(--MainColor); */
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-
-  transition: width .05s ease-in-out;
-}
-
 #MainPage {
   height: 100%;
   /* width: 70%; */
@@ -220,7 +211,6 @@ button:hover {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-
   /* box-shadow: 0 0 20px black; */
   /* background-color: rgba(255,255,255,.25); */
 }
@@ -228,6 +218,7 @@ button:hover {
 #SearchIconImage {
   height: 75%;
   filter: invert() opacity(50%);
+  transition: transform 0.2s ease-in-out;
 }
 
 #SearchTextArea {
@@ -244,6 +235,7 @@ button:hover {
   outline: none;
   white-space: nowrap;
   font-size: clamp(5px, 1vmax, 30px);
+  transition: text-shadow 0.3s ease-in-out;
 }
 
 #SearchTextArea::placeholder {
@@ -254,6 +246,14 @@ button:hover {
   border: none;
   outline: none;
 }
+
+#SearchBar:hover #SearchIconImage{
+  transform: rotate(-20deg);
+}
+#SearchBar:hover #SearchTextArea{
+  text-shadow: 0 0 7px white;
+}
+
 
 #EmptyDiv {
   width: 20vw;
@@ -389,4 +389,79 @@ button:hover {
 
 #CurrentSongDiv:hover #CurrentSongImage {
   transform: rotate(360deg);
+}
+
+#SidePanel {
+  height: 100%;
+  width: 20%;
+  padding-right: .65%;
+  border-right: 2px solid rgba(255, 255, 255, .35);
+  /* background-color: var(--MainColor); */
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  transition: width .05s ease-in-out;
+}
+
+#SidePanelButtons{
+  width: 100%;
+  /* width: 98% !important; */
+  height: 5%;
+  /* background-color: white; */
+  border-bottom: 2px solid rgba(255, 255, 255, .35);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#PlayLists{
+  width: 100%;
+  flex: 1;
+  /* background-color: black; */
+}
+
+:root {
+  --SidePanelButtonsAmount: 1;
+}
+
+#SidePanelButtonTemplate{
+  width: 90%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  grid: 10%;
+  border-radius: .5vmax;
+  box-shadow: 0 0 5px var(--SecondColor);
+  /* border: 1px solid var(--SecondColor); */
+  /* background-color: white; */
+  transition: background-color .3s ease-in-out;
+}
+
+#SidePanelButtonTemplate img{
+  margin: 5%;
+  aspect-ratio: 1/1;
+  height: 80%;
+  left: 0;
+  position: absolute;
+  filter: grayscale() brightness(100);
+  opacity: 70%;
+}
+
+#SidePanelButtonTemplate h1{
+  color: white;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  opacity: 70%;
+  font-size: clamp(1px, 1.5vmax, 30px);
+  /* background-color: black; */
+}
+
+#SidePanelButtonTemplate:hover{
+  cursor: pointer;
+  background-color: rgba(0, 0, 0, 0.25);
 }

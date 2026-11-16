@@ -50,6 +50,7 @@ async function toggleMusic() {
 function ToggleSidePanel() {
   isSidePanelOpen = !isSidePanelOpen
   SidePanel.style.width = isSidePanelOpen ? "20%" : "0%";
+  SidePanel.style.visibility = isSidePanelOpen ? "visible" : "collapse";
   ToggleSidePanelButton.style.transform = isSidePanelOpen ? "rotate(180deg)" : "rotate(0)";
 }
 
