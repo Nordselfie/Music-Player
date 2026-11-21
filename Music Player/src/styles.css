@@ -88,10 +88,22 @@ body div {
 #leftPanel,
 #rightPanel,
 #pageContent {
-  box-shadow: 0 0 20px black;
+  /* box-shadow: 0 0 20px black; */
   overflow-y: scroll;
-  /* scrollbar-width: 5px; */
+  scrollbar-width: none;
   /* height: 200%; */
+}
+
+#leftPanelResizer,
+#rightPanelResizer {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.2);
+  width: 10px;
+}
+
+#leftPanelResizer {
+  left: auto;
+  right: 0;
 }
 
 #pageContent {
@@ -103,7 +115,7 @@ body div {
   width: 400px;
   max-width: 30%;
   min-width: 10%;
-  resize: horizontal;
+  /* resize: horizontal; */
 }
 
 #topBar {
@@ -115,7 +127,7 @@ body div {
   height: 70%;
   width: 30%;
   border-left: 1px solid rgba(255, 255, 255, 0.5);
-  border-right: 1px solid rgba(255, 255, 255, 0.5);
+  /* border-right: 1px solid rgba(255, 255, 255, 0.5); */
 }
 
 #searchBar {
@@ -151,7 +163,6 @@ body div {
   user-select: none;
 }
 
-
 #topButtons {
   padding-right: 2%;
   flex: 1;
@@ -164,6 +175,10 @@ body div {
   aspect-ratio: 1/1;
   width: auto;
   height: 80%;
+}
+
+#profileButton{
+  opacity: 100%;
 }
 
 #songDiv {
@@ -286,26 +301,31 @@ body div {
   transition: text-shadow 0.3s ease-in-out;
 }
 
-#searchIconImage{
+#searchIconImage {
   transition: transform 0.3s ease-in-out;
 }
 
 #searchBar:hover #searchTextArea {
   text-shadow: 0 0 7px white;
 }
+
 #searchBar:hover #searchIconImage {
   transform: rotate(-10deg);
 }
 
-#songTitles div{
-  transition: text-shadow 0.3s ease-in-out; 
+#songTitles div {
+  transition: text-shadow 0.3s ease-in-out;
 }
 
-#songInfo:hover #songTitles div{
+#songInfo:hover #songTitles div {
   text-shadow: 0 0 7px white;
 }
 
 .button:hover {
   cursor: pointer;
   opacity: 100%;
+}
+
+.resizer:hover {
+  cursor: col-resize;
 }

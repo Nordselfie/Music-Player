@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MusicPlayer 0.1v</title>
   <script type="module" src="/main.js" defer></script>
+  <script type="module" src="/Resizer.js" defer></script>
 
   <link rel="stylesheet" href="styles.css">
   <!-- <link rel="stylesheet" href="styles.css" media="(min-aspect-ratio: 1/1)"> -->
@@ -35,9 +36,13 @@
       </div>
     </div>
     <div id="centerPage">
-      <div id="leftPanel"></div>
+      <div id="leftPanel">
+        <div id="leftPanelResizer" class="resizer"></div>
+      </div>
       <div id="pageContent"></div>
-      <div id="rightPanel"></div>
+      <div id="rightPanel">
+        <div id="rightPanelResizer" class="resizer"></div>
+      </div>
     </div>
     <div id="bottomBar">
       <div id="songInfo">
