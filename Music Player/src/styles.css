@@ -49,10 +49,12 @@ body {
   /* background: linear-gradient(to right, rgba(0,0,0,.8), var(--MainColor), rgba(0,0,0,.8)); */
 }
 
-#ScrollBar {
+.ScrollBar {
   z-index: 2;
   height: 80%;
   width: 20px;
+  margin-right: 0%;
+  /* margin-top: 4%; */
   top: 10%;
   right: 1%;
   position: fixed;
@@ -64,15 +66,15 @@ body {
   /* background-color: white; */
 }
 
-#ScrollBar:hover{
+.ScrollBar:hover {
   cursor: pointer;
 }
 
-#ScrollBar:hover #ScrollBarBackground{
+.ScrollBar:hover .ScrollBarBackground {
   opacity: 50%;
 }
 
-#ScrollBarBackground{
+.ScrollBarBackground {
   top: 0;
   left: 0;
   width: 100%;
@@ -91,12 +93,12 @@ body {
   /* visibility: collapse; */
 }
 
-#ScrollPosImg {
+.ScrollPosImg {
   z-index: 3;
   aspect-ratio: 1/1;
   width: 100%;
   height: auto;
-  top: clamp(0%, calc(var(--scroll-progress) * 1%) , 98%);
+  top: calc(var(--scroll-progress) / 100 * (100% - 20px));
   background-size: contain;
   position: absolute;
   opacity: 75%;
@@ -148,7 +150,7 @@ button:hover {
 #PageHolder {
   /* margin: .5%; */
   padding: .5%;
-  gap: 1%;
+  /* gap: 1%; */
   height: auto;
   width: 100%;
   display: flex;
@@ -163,10 +165,12 @@ button:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2%;
+  gap: 1%;
 }
 
 #TopBar {
+  z-index: 3;
+  background-color: var(--MainColor);
   position: sticky;
   z-index: 1;
   top: 0;
@@ -247,10 +251,11 @@ button:hover {
   outline: none;
 }
 
-#SearchBar:hover #SearchIconImage{
+#SearchBar:hover #SearchIconImage {
   transform: rotate(-20deg);
 }
-#SearchBar:hover #SearchTextArea{
+
+#SearchBar:hover #SearchTextArea {
   text-shadow: 0 0 7px white;
 }
 
@@ -307,7 +312,8 @@ button:hover {
 }
 
 #BottomBar {
-  z-index: 1;
+  z-index: 3;
+  background-color: var(--MainColor);
   position: sticky;
   bottom: 0;
   width: 100%;
@@ -391,7 +397,12 @@ button:hover {
   transform: rotate(360deg);
 }
 
+#ControlButtons {
+  gap: 20% !important;
+}
+
 #SidePanel {
+  overflow-x: none;
   height: 100%;
   width: 20%;
   padding-right: .65%;
@@ -405,7 +416,7 @@ button:hover {
   transition: width .05s ease-in-out;
 }
 
-#SidePanelButtons{
+#SidePanelButtons {
   width: 100%;
   /* width: 98% !important; */
   height: 5%;
@@ -417,7 +428,7 @@ button:hover {
   justify-content: center;
 }
 
-#PlayLists{
+#PlayLists {
   width: 100%;
   flex: 1;
   /* background-color: black; */
@@ -427,7 +438,7 @@ button:hover {
   --SidePanelButtonsAmount: 1;
 }
 
-#SidePanelButtonTemplate{
+#SidePanelButtonTemplate {
   width: 90%;
   height: 60%;
   display: flex;
@@ -441,7 +452,7 @@ button:hover {
   transition: background-color .3s ease-in-out;
 }
 
-#SidePanelButtonTemplate img{
+#SidePanelButtonTemplate img {
   margin: 5%;
   aspect-ratio: 1/1;
   height: 80%;
@@ -451,7 +462,7 @@ button:hover {
   opacity: 70%;
 }
 
-#SidePanelButtonTemplate h1{
+#SidePanelButtonTemplate h1 {
   color: white;
   width: 100%;
   justify-content: center;
@@ -461,7 +472,35 @@ button:hover {
   /* background-color: black; */
 }
 
-#SidePanelButtonTemplate:hover{
+#SidePanelButtonTemplate:hover {
   cursor: pointer;
   background-color: rgba(0, 0, 0, 0.25);
+}
+
+#Content {
+  /* background-color: white; */
+  height: 100%;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+#MainContent {
+  width: 70%;
+  height: 100%;
+  /* background-color: black; */
+}
+
+#ContentSidePanel {
+  height: 100%;
+  border-left: 2px solid rgba(255, 255, 255, 0.25);
+  /* background-color: white; */
+  flex: 1;
+}
+
+
+#LyricsPanel{
+  width: 100%;
+  height: 100%;
+  /* background-color: white;  */
 }
