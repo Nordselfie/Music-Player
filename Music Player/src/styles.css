@@ -1,11 +1,5 @@
 @import url('https://googleapis.com');
 
-@property --scroll-progress {
-  syntax: '<integer>';
-  inherits: true;
-  initial-value: 0;
-}
-
 :root {
   --WhiteColor: rgba(244, 244, 244, 1);
   --SoftBlossom: rgba(246, 189, 209, 1);
@@ -15,15 +9,6 @@
 
   --MainColor: var(--CoffeBrown);
   --SecondColor: var(--SoftBlossom);
-
-  animation: track-scroll linear;
-  animation-timeline: scroll(root);
-}
-
-@keyframes track-scroll {
-  to {
-    --scroll-progress: 100;
-  }
 }
 
 * {
@@ -32,200 +17,120 @@
   box-sizing: border-box;
   font-family: "Comfortaa";
   position: relative;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top: 0;
 }
 
 html {
   min-height: 100vh;
   min-width: 100vw;
   scroll-behavior: smooth;
-  scrollbar-width: none;
+  /* scrollbar-width: none; */
   overflow-x: hidden;
 }
 
 body {
-  min-height: 150vh;
-  display: flex;
+  min-width: 100vw;
+  min-height: 100vh;
   background-color: var(--MainColor);
   /* background: linear-gradient(to right, rgba(0,0,0,.8), var(--MainColor), rgba(0,0,0,.8)); */
 }
 
-.ScrollBar {
-  z-index: 2;
-  height: 80%;
-  width: 20px;
-  margin-right: 0%;
-  /* margin-top: 4%; */
-  top: 10%;
-  right: 1%;
-  position: fixed;
+body div {
   display: flex;
-  outline: none;
-  border: none;
-  border-radius: 5%;
-  /* box-shadow: 0 0 5px black; */
-  /* background-color: white; */
-}
-
-.ScrollBar:hover {
-  cursor: pointer;
-}
-
-.ScrollBar:hover .ScrollBarBackground {
-  opacity: 50%;
-}
-
-.ScrollBarBackground {
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  background-image: url(Assets/Star.svg);
-  background-repeat: space;
-  background-size: 16px 24px;
-  background-position-x: center;
-  background-position-y: top;
-  outline: none;
-  border: none;
-  opacity: 50%;
-  /* filter: invert(); */
-  transition: opacity 0.3s ease-in-out;
-  /* visibility: collapse; */
-}
-
-.ScrollPosImg {
-  z-index: 3;
-  aspect-ratio: 1/1;
-  width: 100%;
-  height: auto;
-  top: calc(var(--scroll-progress) / 100 * (100% - 20px));
-  background-size: contain;
-  position: absolute;
-  opacity: 75%;
-  filter: invert();
-  outline: none;
-  border: none;
+  justify-content: center;
+  align-items: center;
 }
 
 #BackGroundImage {
-  /* aspect-ratio: 1/1; */
   height: 100%;
   width: 100%;
-  background-image: url(Assets/Hexagon.png);
   background-repeat: repeat;
   background-size: 40px;
   background-position: center;
   border: none;
   outline: none;
   position: absolute;
-  opacity: 30%;
-  /* image-rendering: pixelated; */
-  /* filter: invert(); */
+  opacity: 20%;
 }
 
-div {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-img {
-  aspect-ratio: 1/1;
-  height: 100%;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-button {
-  opacity: 50%;
-  transition: opacity 0.15s ease-in-out !important;
-}
-
-button:hover {
-  cursor: pointer !important;
-  opacity: 80%;
-}
-
-#PageHolder {
-  /* margin: .5%; */
-  padding: .5%;
-  /* gap: 1%; */
-  height: auto;
+#pageHolder {
+  left: 0;
+  top: 0;
   width: 100%;
-  display: flex;
-  justify-content: flex-start;
-}
-
-#MainPage {
   height: 100%;
-  /* width: 70%; */
-  flex: 1;
-  /* background-color: black; */
-  display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 1%;
 }
 
-#TopBar {
-  z-index: 3;
-  background-color: var(--MainColor);
-  position: sticky;
+#topBar,
+#bottomBar {
   z-index: 1;
-  top: 0;
-  width: 100%;
-  height: 7vh;
-  display: flex;
-  justify-content: flex-start;
+  height: 8%;
+  padding-left: 2%;
+  padding-right: 2%;
+  box-shadow: 0 0 20px black;
+  /* background-color: var(--MainColor); */
+  /* background: linear-gradient(to right, var(--SoftBlossom), black 50%); */
+  justify-content: center;
   align-items: center;
-  gap: 2%;
-  /* box-shadow: 0 2px 10px black; */
-  /* border-bottom: 2px solid rgba(255, 255, 255, .1); */
-  /* background-color: white; */
 }
 
-#TopBar div {
-  height: 100%;
+#centerPage {
+  padding-left: 1%;
+  padding-right: 1%;
+  flex: 1;
+  gap: .5%;
 }
 
-#ToggleSidePanelButton {
-  aspect-ratio: 1/1;
-  height: 60%;
-  background-color: transparent;
-  border: none;
-  outline: none;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  transform: rotate(180deg);
-  filter: invert();
-  opacity: 50%;
-  transition: opacity 0.15s ease-in-out, transform 0.3s ease-in-out;
+#leftPanel,
+#rightPanel,
+#pageContent {
+  box-shadow: 0 0 20px black;
+  overflow-y: scroll;
+  /* scrollbar-width: 5px; */
+  /* height: 200%; */
 }
 
-#ToggleSidePanelButton:hover {
-  opacity: 80%;
+#pageContent {
+  flex: 1;
 }
 
-#SearchBar {
+#leftPanel,
+#rightPanel {
+  width: 400px;
+  max-width: 30%;
+  min-width: 10%;
+  resize: horizontal;
+}
+
+#topBar {
+  height: 5%;
+  justify-content: space-between;
+}
+
+#EmptyDiv {
+  height: 70%;
   width: 30%;
-  height: 80% !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+#searchBar {
+  width: 50%;
+  /* background-color: white; */
   gap: 2%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  /* box-shadow: 0 0 20px black; */
-  /* background-color: rgba(255,255,255,.25); */
 }
 
-#SearchIconImage {
-  height: 75%;
-  filter: invert() opacity(50%);
-  transition: transform 0.2s ease-in-out;
+#searchIconImage {
+  aspect-ratio: 1/1;
+  width: auto;
+  height: 80%;
 }
 
-#SearchTextArea {
+#searchTextArea {
   height: 100%;
   /* width: auto; */
   flex: 1;
@@ -242,265 +147,165 @@ button:hover {
   transition: text-shadow 0.3s ease-in-out;
 }
 
-#SearchTextArea::placeholder {
+#searchTextArea::placeholder {
   user-select: none;
 }
 
-#SearchTextArea:focus {
-  border: none;
-  outline: none;
-}
 
-#SearchBar:hover #SearchIconImage {
-  transform: rotate(-20deg);
-}
-
-#SearchBar:hover #SearchTextArea {
-  text-shadow: 0 0 7px white;
-}
-
-
-#EmptyDiv {
-  width: 20vw;
-}
-
-#TopButtons {
-  height: 50% !important;
+#topButtons {
+  padding-right: 2%;
   flex: 1;
-  align-items: center;
-  justify-content: space-between;
-}
-
-#TopButtons div {
-  gap: 15%;
-}
-
-#TopButtons button {
-  aspect-ratio: 1/1;
-  height: 100%;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%;
-  border: none;
-  filter: invert();
-}
-
-#WindowControlButtons {
   justify-content: flex-end;
-}
-
-#SettingsButton {
-  transition: transform 100s cubic-bezier(.2, .0, 1, 1) !important;
-}
-
-#SettingsButton:hover {
-  transform: rotate(50000deg) !important;
-}
-
-#ProfileButton {
-  border-radius: 50%;
-  opacity: 100% !important;
-  filter: none !important;
-}
-
-#Content {
-  width: 100%;
-  flex: 1;
-  /* background-color: white; */
-  /* border: 2px solid rgba(255, 255, 255, 0.35); */
-}
-
-#BottomBar {
-  z-index: 3;
-  background-color: var(--MainColor);
-  position: sticky;
-  bottom: 0;
-  width: 100%;
-  height: 7vh;
-  display: flex;
-  justify-content: space-evenly;
   align-items: center;
   gap: 2%;
-  /* box-shadow: 0 2px 10px black; */
-  /* border-bottom: 2px solid rgba(255, 255, 255, .1); */
 }
 
-#BottomBar div {
+#topButtons div {
+  aspect-ratio: 1/1;
+  width: auto;
+  height: 80%;
+}
+
+#songDiv {
+  height: 70%;
+  width: 40%;
+  flex-direction: column;
+  justify-content: space-between;
+  /* gap: 18%; */
+  /* background-color: black; */
+}
+
+#bottomButtons,
+#songInfo {
+  flex: 1;
+}
+
+#musicControlButtons {
   height: 70%;
   gap: 2%;
+}
+
+#musicControlButtons div {
+  aspect-ratio: 1/1;
+  width: auto;
+  height: 100%;
+}
+
+#songSeekDiv {
+  /* overflow: hidden; */
+  /* background-color: black; */
+  height: 10%;
+}
+
+#songSeekBarDiv {
+  width: 80%;
   /* background-color: white; */
 }
 
-#SongCompeletion {
-  position: absolute;
-  width: 100%;
-  left: 0;
+#songSeekBarBackGround,
+#songSeekBarActive {
   top: 0;
-  height: 2px !important;
-  background-color: rgba(255, 0, 0, .75);
+  left: 0;
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
 }
 
-#BottomBar button {
-  aspect-ratio: 1/1;
+#songSeekBarActive {
+  background-color: rgba(255, 255, 255, 255.5);
+  width: 50%;
+}
+
+#currentSongTime,
+#songLength {
+  color: white;
+  position: absolute;
+  width: 10%;
   height: 100%;
-  /* border-radius: 50%; */
-  background-color: transparent;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(5px, .8vmax, 20px);
+}
+
+#currentSongTime {
+  left: 0;
+}
+
+#songLength {
+  left: auto;
+  right: 0;
+}
+
+#songInfo {
+  height: 90%;
+  gap: 5%;
+}
+
+#songImg {
+  aspect-ratio: 1/1;
+  width: auto;
+  background-image: url(Assets/VoicesOfTheChord.jpg);
   background-size: contain;
   background-repeat: no-repeat;
-  background-position: center;
-  filter: invert();
-  border: none;
+  border-radius: 20%;
+  height: 90%;
 }
 
-#CurrentSongDiv {
-  width: 40%;
-  padding-top: .2%;
-  padding-bottom: .2%;
-  padding-left: .25%;
-  padding-right: 1%;
-  /* padding: .25%; */
-  border-radius: 2vmax;
-  box-shadow: 0 0 20px rgba(255, 255, 255, .45);
-  justify-content: space-between;
-}
-
-#CurrentSongImage {
-  border-radius: 50%;
-  transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
-}
-
-#CurrentSongName {
-  color: white;
-  position: absolute;
-  top: 12%;
-  left: calc(12.5% + 2vmax);
-  font-size: clamp(1px, 1.2vmax, 18px);
-}
-
-#CurrentSongArtist {
-  color: white;
-  position: absolute;
-  bottom: 12%;
-  left: calc(12.5% + 2vmax);
-  font-size: clamp(1px, .6vmax, 10px);
-}
-
-#CurrentSongTime {
-  color: white;
-  position: absolute;
-  right: 5%;
-  font-size: clamp(1px, .8vmax, 18px);
-}
-
-#CurrentSongDiv:hover #CurrentSongImage {
-  transform: rotate(360deg);
-}
-
-#ControlButtons {
-  gap: 20% !important;
-}
-
-#SidePanel {
-  overflow-x: none;
-  height: 100%;
-  width: 20%;
-  padding-right: .65%;
-  border-right: 2px solid rgba(255, 255, 255, .35);
-  /* background-color: var(--MainColor); */
-  display: flex;
-  align-items: center;
+#songTitles {
   flex-direction: column;
-  justify-content: flex-start;
-
-  transition: width .05s ease-in-out;
+  gap: 10%;
 }
 
-#SidePanelButtons {
+#songName,
+#artistName {
   width: 100%;
-  /* width: 98% !important; */
-  height: 5%;
-  /* background-color: white; */
-  border-bottom: 2px solid rgba(255, 255, 255, .35);
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-}
-
-#PlayLists {
-  width: 100%;
-  flex: 1;
-  /* background-color: black; */
-}
-
-:root {
-  --SidePanelButtonsAmount: 1;
-}
-
-#SidePanelButtonTemplate {
-  width: 90%;
-  height: 60%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  grid: 10%;
-  border-radius: .5vmax;
-  box-shadow: 0 0 5px var(--SecondColor);
-  /* border: 1px solid var(--SecondColor); */
-  /* background-color: white; */
-  transition: background-color .3s ease-in-out;
-}
-
-#SidePanelButtonTemplate img {
-  margin: 5%;
-  aspect-ratio: 1/1;
-  height: 80%;
-  left: 0;
-  position: absolute;
-  filter: grayscale() brightness(100);
-  opacity: 70%;
-}
-
-#SidePanelButtonTemplate h1 {
+  height: 50%;
   color: white;
-  width: 100%;
-  justify-content: center;
-  text-align: center;
-  opacity: 70%;
-  font-size: clamp(1px, 1.5vmax, 30px);
   /* background-color: black; */
+  align-items: flex-end;
+  text-align: left;
+  justify-content: left;
+  font-size: clamp(5px, .8vmax, 20px);
 }
 
-#SidePanelButtonTemplate:hover {
-  cursor: pointer;
-  background-color: rgba(0, 0, 0, 0.25);
-}
-
-#Content {
-  /* background-color: white; */
-  height: 100%;
-  width: 100%;
-  justify-content: flex-start;
+#artistName {
   align-items: flex-start;
 }
 
-#MainContent {
-  width: 70%;
-  height: 100%;
-  /* background-color: black; */
+
+
+/* ANIMATIONS */
+.button {
+  opacity: 40%;
+  transition: opacity 0.3s ease-in-out;
 }
 
-#ContentSidePanel {
-  height: 100%;
-  border-left: 2px solid rgba(255, 255, 255, 0.25);
-  /* background-color: white; */
-  flex: 1;
+#searchTextArea {
+  /* text-shadow: 0 0 7px white; */
+  transition: text-shadow 0.3s ease-in-out;
 }
 
+#searchIconImage{
+  transition: transform 0.3s ease-in-out;
+}
 
-#LyricsPanel{
-  width: 100%;
-  height: 100%;
-  /* background-color: white;  */
+#searchBar:hover #searchTextArea {
+  text-shadow: 0 0 7px white;
+}
+#searchBar:hover #searchIconImage {
+  transform: rotate(-10deg);
+}
+
+#songTitles div{
+  transition: text-shadow 0.3s ease-in-out; 
+}
+
+#songInfo:hover #songTitles div{
+  text-shadow: 0 0 7px white;
+}
+
+.button:hover {
+  cursor: pointer;
+  opacity: 100%;
 }
