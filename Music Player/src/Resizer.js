@@ -9,8 +9,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
     setupResizer(leftResizer, leftPanel, "left");
     setupResizer(rightResizer, rightPanel, "right");
-
-    
 });
 
 function setupResizer(resizer, panel, side) {
